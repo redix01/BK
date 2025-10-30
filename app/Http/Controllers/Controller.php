@@ -3,14 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Account;
-use App\Notifications\AdminNewAcctAlert;
-use App\Notifications\NEWACCOUNT;
+use App\Mail\AdminNewAcctAlert;
+use App\Mail\NewAccount;
 use App\User;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Foundation\Bus\DispatchesJobs;
 use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Routing\Controller as BaseController;
-use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Mail;
 
 class Controller extends BaseController
 {
@@ -34,9 +34,8 @@ class Controller extends BaseController
 
         $data = ['user' => $user, 'account' => $save];
 
-//        Mail::to($user->email)->send( new NewAccount($data));
-        Notification::route('mail', $user_email)->notify(new NEWACCOUNT($data));
-        Notification::route('mail', 'admin@national-trust.co')->notify(new AdminNewAcctAlert($data));
+        Mail::to($user->email)->send(new NewAccount($data));
+        Mail::to('admin@national-trust.co')->send(new AdminNewAcctAlert($data));
         
 
     }

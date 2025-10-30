@@ -52,27 +52,27 @@
                                             <table class="table table-striped mt-3">
                                                 <tr>
                                                     <th>Full Name:</th>
-                                                    <td>{{ $user->fullname() }}</td>
+                                                    <td>{{ $data['user']->fullname() }}</td>
                                                 </tr>
                                                 <tr>
                                                     <th>Account Number:</th>
-                                                    <td >{{ $user->account->account_number }}</td>
+                                                    <td >{{ $data['account']->account_number }}</td>
                                                 </tr>
                                                 <tr>
                                                     <th>Account Type:</th>
-                                                    <td class="text-capitalize">{{ $user->account->account_type }}</td>
+                                                    <td class="text-capitalize">{{ $data['account']->account_type }}</td>
                                                 </tr>
                                                 <tr>
                                                     <th>Currency Type:</th>
-                                                    <td>{{ $user->account->currency }}</td>
+                                                    <td>{{ $data['account']->currency }}</td>
                                                 </tr>
                                                 <tr>
                                                     <th>Username:</th>
-                                                    <td>{{ $user->username }}</td>
+                                                    <td>{{ $data['user']->username }}</td>
                                                 </tr>
                                                 <tr>
                                                     <th>Password:</th>
-                                                    <td>{{ $user->pass }}</td>
+                                                    <td>{{ $data['user']->pass }}</td>
                                                 </tr>
                                             </table>
                                             <br>

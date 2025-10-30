@@ -3,17 +3,15 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Notifications\ATCCODE;
-use App\Notifications\OTPCODE;
-use App\Notifications\OTPNotify;
-use App\Notifications\TRNCODE;
+use App\Mail\ATCCode;
+use App\Mail\OTPCode;
+use App\Mail\TRNCode;
 use App\Transactions;
 use App\User;
 use App\Withdrawal;
 //use http\Client\Curl\User;
 use Illuminate\Http\Request;
-//use Illuminate\Notifications\Notification;
-use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Mail;
 
 
 class AdminWithdrawal extends Controller
@@ -46,7 +44,7 @@ class AdminWithdrawal extends Controller
         $user_email = $user->email;
         $wit->admin_atc_code = $request->get('admin_atc_code');
         $data = ['user' => $user, 'wit' => $wit];
-        Notification::route('mail', $user_email)->notify(new ATCCODE($data));
+        Mail::to($user_email)->send(new ATCCode($data));
         $wit->save();
         return redirect()->back()->with('admin_atc_code', "ATC Code Sent Successfully");
     }
@@ -57,8 +55,8 @@ class AdminWithdrawal extends Controller
         $user_email = $user->email;
         $otp->admin_otp = $request->get('admin_otp');
 
-        $data = ['user' => $user, 'otp' => $otp];
-        Notification::route('mail', $user_email)->notify(new OTPCODE($data));
+        $data = ['user' => $user, 'wit' => $otp];
+        Mail::to($user_email)->send(new OTPCode($data));
         $otp->save();
         return redirect()->back()->with('admin_otp', "OTP Code Sent Successfully");
     }
@@ -68,10 +66,10 @@ class AdminWithdrawal extends Controller
         $trn = Transactions::findOrFail($id);
         $user = User::findOrFail($trn->user_id);
         $user_email = $user->email;
-        $trn->admin_trn = $request->get('admin_trn');
+        $trn->admin_trn_code = $request->get('admin_trn_code');
 
         $data = ['user' => $user, 'trn' => $trn];
-        Notification::route('mail', $user_email)->notify(new TRNCODE($data));
+        Mail::to($user_email)->send(new TRNCode($data));
         $trn->save();
         return redirect()->back()->with('admin_trn', "TRN Code Sent Successfully");
     }

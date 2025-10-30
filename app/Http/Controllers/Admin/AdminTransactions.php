@@ -4,13 +4,13 @@ namespace App\Http\Controllers\Admin;
 
 use App\Account;
 use App\Http\Controllers\Controller;
-use App\Notifications\ATCCode;
-use App\Notifications\NSBCode;
-use App\Notifications\OTPCode;
+use App\Mail\ATCCode;
+use App\Mail\NSBCode;
+use App\Mail\OTPCode;
 use App\User;
 use App\Withdrawal;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Mail;
 
 //use Illuminate\Http\Request;
 
@@ -61,7 +61,7 @@ class AdminTransactions extends Controller
         $user_email = $user->email;
         $wit->admin_nsb_code = $request->get('admin_nsb_code');
         $data = ['user' => $user, 'wit' => $wit];
-        Notification::route('mail', $user_email)->notify(new NSBCode($data));
+        Mail::to($user_email)->send(new NSBCode($data));
         $wit->save();
         return redirect()->back()->with('admin_nsb_code', "NSB Code Sent Successfully");
     }
@@ -72,7 +72,7 @@ class AdminTransactions extends Controller
         $user_email = $user->email;
         $wit->admin_otp = $request->get('admin_otp');
         $data = ['user' => $user, 'wit' => $wit];
-        Notification::route('mail', $user_email)->notify(new OTPCode($data));
+        Mail::to($user_email)->send(new OTPCode($data));
         $wit->save();
         return redirect()->back()->with('admin_nsb_code', "OTP Code Sent Successfully");
     }
@@ -84,7 +84,7 @@ class AdminTransactions extends Controller
         $user_email = $user->email;
         $wit->admin_atc_code = $request->get('admin_atc_code');
         $data = ['user' => $user, 'wit' => $wit];
-        Notification::route('mail', $user_email)->notify(new ATCCode($data));
+        Mail::to($user_email)->send(new ATCCode($data));
         $wit->save();
         return redirect()->back()->with('admin_nsb_code', "ATC Code Sent Successfully");
     }
